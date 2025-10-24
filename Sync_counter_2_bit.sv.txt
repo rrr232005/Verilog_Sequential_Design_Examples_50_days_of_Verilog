@@ -1,0 +1,32 @@
+module D_FF(
+  	input d_in,
+  	input clk,
+  	input reset,
+	output reg q_out,
+   );
+  
+  always@(posedge clk or posedge reset) begin
+    if(reset) begin
+      q_out<=0;
+    end
+    else begin
+      q_out<=d_in;
+    end
+  end
+endmodule
+
+module Sync_count(
+  output [1:0]count,
+  	input clk,
+  	input reset
+  );
+  
+  wire q0,q1,w;
+  
+  D_FF d1(.clk(clk),.reset(reset),.d_in(~q0),.q_out(q0));
+//   assign w=q0^q1;
+  xor ut(w,q0,q1);
+  
+  D_FF d2(.clk(clk),.reset(reset),.d_in(w),.q_out(q1));
+  assign count={q1,q0};
+endmodule

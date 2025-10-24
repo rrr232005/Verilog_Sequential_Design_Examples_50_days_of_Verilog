@@ -1,0 +1,28 @@
+module Sync_count_TB();
+  wire [1:0]count;
+  	reg clk;
+  	reg reset;
+  
+  Sync_count uut(.clk(clk),.reset(reset),.count(count));
+  
+  initial clk=1;
+  initial reset = 0;
+  always
+    #5 clk=~clk;
+  
+  initial begin
+    reset = 1;
+    //     @(posedge clk) 
+    #15
+      $monitor("clk=%t | reset=%b | count=%b",$time,reset,count);
+    reset = 0; #10
+  
+    #50 $finish;
+  end
+  
+  initial begin
+  $dumpfile("dump.vcd");
+  $dumpvars;
+  end
+  
+endmodule
